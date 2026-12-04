@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0f0f11;
+  color: #ececee;
+  font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", "Noto Sans JP",
+    "Yu Gothic UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+@layer components {
+  .k-btn {
+    @apply inline-flex items-center justify-center px-3 py-1.5 rounded-lg border-0 text-[12.5px] font-medium cursor-pointer transition-colors;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ececee;
+  }
+  .k-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .k-btn.is-primary {
+    background: #ececee;
+    color: #111113;
+  }
+  .k-btn.is-primary:hover {
+    background: #ffffff;
+  }
+
+  .k-input {
+    @apply box-border rounded-lg border-0 px-2.5 py-1.5 text-[12px] outline-none;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ececee;
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+  .k-input::placeholder {
+    color: #5f5f66;
+  }
+  .k-input:focus {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+}
+
+#koto-local-player-stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+}

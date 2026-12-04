@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --k-bg: #0f0f11;
+  --k-raise: rgba(255, 255, 255, 0.05);
+  --k-raise-hover: rgba(255, 255, 255, 0.09);
+  --k-line: rgba(255, 255, 255, 0.07);
+  --k-text: #ececee;
+  --k-muted: #8d8d94;
+  --k-faint: #5f5f66;
+  --k-ok: #6cc59a;
+  --k-warn: #e0b15a;
+  --k-err: #ec6f76;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 320px;
+  background-color: var(--k-bg);
+  color: var(--k-text);
+  font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI",
+    system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .k-section {
+    @apply flex flex-col gap-1 py-3;
+    border-top: 1px solid var(--k-line);
+  }
+
+  .k-heading {
+    @apply flex items-center justify-between pb-1 text-[11.5px] font-medium;
+    color: var(--k-muted);
+  }
+
+  .k-row {
+    @apply flex items-center justify-between gap-3 min-h-[28px] text-[13px];
+  }
+
+  .k-sub {
+    @apply text-[12px] leading-[1.45] m-0;
+    color: var(--k-muted);
+  }
+
+  .k-error {
+    @apply text-[12px] leading-[1.45] m-0 break-words;
+    color: #f2b8bc;
+  }
+
+  .k-dot {
+    @apply inline-block w-1.5 h-1.5 rounded-full shrink-0;
+    background: var(--k-faint);
+  }
+  .k-dot.is-ok {
+    background: var(--k-ok);
+  }
+  .k-dot.is-warn {
+    background: var(--k-warn);
+  }
+  .k-dot.is-err {
+    background: var(--k-err);
+  }
+
+  .k-btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border-0 text-[12.5px] font-medium cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-default;
+    background: var(--k-raise);
+    color: var(--k-text);
+  }
+  .k-btn:hover:not(:disabled) {
+    background: var(--k-raise-hover);
+  }
+  .k-btn.is-primary {
+    background: var(--k-text);
+    color: #111113;
+  }
+  .k-btn.is-primary:hover:not(:disabled) {
+    background: #ffffff;
+  }
+
+  .k-link {
+    @apply bg-transparent border-0 p-0 text-[12px] cursor-pointer disabled:opacity-50 disabled:cursor-default;
+    color: var(--k-muted);
+  }
+  .k-link:hover:not(:disabled) {
+    color: var(--k-text);
+  }
+
+  .k-input,
+  .k-select {
+    @apply box-border rounded-md border-0 px-2 py-1 text-[12px] outline-none;
+    background: var(--k-raise);
+    color: var(--k-text);
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+  .k-input:focus,
+  .k-select:focus {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+  .k-select {
+    @apply cursor-pointer;
+  }
+  .k-select option {
+    background: #18181b;
+  }
+
+  .k-switch {
+    @apply relative shrink-0 m-0 cursor-pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 28px;
+    height: 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    transition: background 140ms ease;
+  }
+  .k-switch::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #d6d6da;
+    transition: transform 140ms ease, background 140ms ease;
+  }
+  .k-switch:checked {
+    background: var(--k-text);
+  }
+  .k-switch:checked::before {
+    transform: translateX(12px);
+    background: var(--k-bg);
+  }
+
+  .k-check {
+    @apply relative shrink-0 m-0 cursor-pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+  .k-check:checked {
+    background: var(--k-text);
+    box-shadow: none;
+  }
+  .k-check:checked::after {
+    content: "";
+    position: absolute;
+    left: 4.5px;
+    top: 1.5px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--k-bg);
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+  }
+
+  .k-range {
+    @apply w-full cursor-pointer;
+    accent-color: var(--k-text);
+  }
+
+  .k-num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.k-muted {
+  color: var(--k-muted);
+}
+
+.k-faint {
+  color: var(--k-faint);
+}
+
+input[type="number"].k-input {
+  -moz-appearance: textfield;
+}
+
+input[type="number"].k-input::-webkit-inner-spin-button,
+input[type="number"].k-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "KotoImmerse — Local Japanese Immersion",
+  "version": "0.1.0",
+  "description": "Local-first Japanese immersion subtitle overlay, tokenization, and Anki sentence mining.",
+  "permissions": ["storage", "activeTab", "scripting", "tabCapture", "offscreen"],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8765/*",
+    "http://localhost:8765/*",
+    "*://*.youtube.com/*",
+    "*://*.netflix.com/*",
+    "*://*.crunchyroll.com/*",
+    "*://*.disneyplus.com/*",
+    "*://*.primevideo.com/*",
+    "*://*.amazon.co.jp/*",
+    "*://*.bilibili.com/*",
+    "*://*.nicovideo.jp/*",
+    "*://*.twitch.tv/*",
+    "*://*.vimeo.com/*",
+    "*://*.abema.tv/*",
+    "*://*.tver.jp/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/pages/popup/index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "toggle-tab-audio-capture": {
+      "suggested_key": { "default": "Alt+Shift+K" },
+      "description": "Toggle Tab Audio Capture (real episode audio for mined cards)"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.netflix.com/*"],
+      "js": ["netflixMainWorld.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.netflix.com/*",
+        "*://*.crunchyroll.com/*",
+        "*://*.disneyplus.com/*",
+        "*://*.primevideo.com/*",
+        "*://*.amazon.co.jp/*",
+        "*://*.bilibili.com/*",
+        "*://*.nicovideo.jp/*",
+        "*://*.twitch.tv/*",
+        "*://*.vimeo.com/*",
+        "*://*.abema.tv/*",
+        "*://*.tver.jp/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["textScanner.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

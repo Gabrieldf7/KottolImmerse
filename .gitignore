@@ -1,0 +1,45 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Backend runtime caches, dictionaries & local databases
+data/
+backend/data/cache/*
+!backend/data/cache/.gitkeep
+backend/data/dicts/*
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Node / Vite / Extension build outputs
+node_modules/
+extension/node_modules/
+extension/dist/
+*.tsbuildinfo
+coverage/
+
+# OS / Editor / Logs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+*_tmp.test.ts

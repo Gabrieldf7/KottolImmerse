@@ -1,0 +1,12 @@
+html.k-batch,
+html.k-batch body {
+  width: auto;
+  min-height: 100%;
+}
+
+.k-batch-input {
+  font-family: "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+}
